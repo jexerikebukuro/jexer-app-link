@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>アプリを開く</title>
+</head>
+<body>
+  <p>自動でストアを開きます。開かない場合は下のリンクを押してください。</p>
+
+  <p><a id="ios" href="#">iPhone / iPad（App Store）</a></p>
+  <p><a id="android" href="#">Android（Google Play）</a></p>
+
+  <script>
+    const IOS_URL =
+      "https://apps.apple.com/jp/app/jexer-%E3%82%B8%E3%82%A7%E3%82%AF%E3%82%B5%E3%83%BC-e%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%84-%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E5%85%AC%E5%BC%8F%E3%82%A2%E3%83%97%E3%83%AA/id6737507320";
+
+    const ANDROID_URL =
+      "https://play.google.com/store/apps/details?id=li.yapp.app93BE011E";
+
+    document.getElementById("ios").href = IOS_URL;
+    document.getElementById("android").href = ANDROID_URL;
+
+    const ua = navigator.userAgent || "";
+    const isIOS = /iPad|iPhone|iPod/i.test(ua);
+    const isAndroid = /Android/i.test(ua);
+
+    setTimeout(() => {
+      if (isIOS) location.replace(IOS_URL);
+      else if (isAndroid) location.replace(ANDROID_URL);
+    }, 200);
+  </script>
+</body>
+</html>
